@@ -34,3 +34,6 @@ type DomainGetJobStatsFlags = uint32
 
 // DomainSnapshotCreateFlags controls snapshot creation behavior.
 type DomainSnapshotCreateFlags = uint32
+
+// DomainBlockResizeFlags selects the unit BlockResize applies.
+type DomainBlockResizeFlags = uint32

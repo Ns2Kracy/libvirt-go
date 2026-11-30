@@ -283,6 +283,30 @@ func (d *Domain) HasManagedSaveImage(flags uint32) (bool, error) {
 	return value == 1, err
 }
 
+// ManagedSaveRemove discards the managed saved-state image. The domain
+// definition and its disks are untouched.
+func (d *Domain) ManagedSaveRemove(flags uint32) error {
+	return d.callStatus("virDomainManagedSaveRemove", func(api *nativeAPI, ptr unsafe.Pointer) int32 {
+		return api.virDomainManagedSaveRemove(ptr, flags)
+	})
+}
+
+// BlockResize changes the capacity of a domain disk the way the guest sees it,
+// so a running domain observes the new size without a restart. libvirt sizes in
+// kibibytes unless DOMAIN_BLOCK_RESIZE_BYTES is set in flags, and only the
+// top-level image of a chain is resized.
+func (d *Domain) BlockResize(disk string, size uint64, flags DomainBlockResizeFlags) error {
+	buffer, diskPtr, err := makeCString("disk", disk, false)
+	if err != nil {
+		return err
+	}
+	err = d.callStatus("virDomainBlockResize", func(api *nativeAPI, ptr unsafe.Pointer) int32 {
+		return api.virDomainBlockResize(ptr, diskPtr, size, flags)
+	})
+	runtime.KeepAlive(buffer)
+	return err
+}
+
 // GetAutostart reports whether the domain starts with the host.
 func (d *Domain) GetAutostart() (bool, error) {
 	value, err := domainCall(d, "virDomainGetAutostart", func(api *nativeAPI, ptr unsafe.Pointer) (int32, bool) {

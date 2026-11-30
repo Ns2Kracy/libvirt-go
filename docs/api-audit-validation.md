@@ -11,7 +11,12 @@ The binding and service fixes were checked locally and on the requested host
   wrappers now come from the same XML. Application statistics models,
   ownership, error handling, and typed-parameter validation remain Go code.
 - No existing exported function/method signature was removed or changed.
-  `Domain.HasManagedSaveImage(uint32) (bool, error)` is additive.
+  `Domain.HasManagedSaveImage(uint32) (bool, error)`,
+  `Domain.ManagedSaveRemove(uint32) error` and
+  `Domain.BlockResize(string, uint64, DomainBlockResizeFlags) error` are
+  additive wrappers for `virDomainManagedSaveRemove` and
+  `virDomainBlockResize`. The resize wrapper sizes in bytes whenever the caller
+  passes `DOMAIN_BLOCK_RESIZE_BYTES`, matching the generated linear flag value.
 - `DomainStats` fields, counter widths, native units, missing-value flags,
   negative-sentinel handling, and sparse device indices remain unchanged.
   It shares the native parameter decoder with job and tuning parameters.
