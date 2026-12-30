@@ -37,3 +37,6 @@ type DomainSnapshotCreateFlags = uint32
 
 // DomainBlockResizeFlags selects the unit BlockResize applies.
 type DomainBlockResizeFlags = uint32
+
+// DomainGuestInfoTypes selects information groups for GetGuestInfo.
+type DomainGuestInfoTypes = uint32
